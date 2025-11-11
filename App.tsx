@@ -101,10 +101,16 @@ const App: React.FC = () => {
                                 {/* Protected Routes */}
                                 <Route path="/dashboard" element={currentUser ? <DashboardPage /> : <Navigate to="/auth" />} />
                                 <Route path="/profile" element={currentUser ? <ProfilePage /> : <Navigate to="/auth" />} />
-                                <Route path="/subscribe" element={currentUser ? <SubscriptionPage /> : <Navigate to="/auth" />} />
+                                <Route
+                                    path="/subscribe"
+                                    element={currentUser ? <SubscriptionPage /> : <Navigate to="/auth" />}
+                                />
                                 <Route path="/post-task" element={currentUser ? <PostTaskPage /> : <Navigate to="/auth" />} />
                                 <Route path="/task/:id" element={currentUser ? <TaskDetailsPage /> : <Navigate to="/auth" />} />
-                                <Route path="/admin" element={currentUser?.is_admin ? <AdminDashboard /> : <Navigate to="/" />} />
+                                <Route
+                                    path="/admin"
+                                    element={currentUser?.is_admin ? <AdminDashboard /> : <Navigate to="/" />}
+                                />
 
                                 <Route path="*" element={<Navigate to="/" />} />
                             </Routes>
