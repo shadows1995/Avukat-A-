@@ -71,8 +71,7 @@ const AuthPage: React.FC = () => {
         setIsLoading(true);
         setError(null);
         try {
-            const { data, error } = await authService.signIn(email, password);
-            if (error) throw error;
+            await authService.signIn(email, password);
             // The onAuthStateChange listener in App.tsx will handle setting the user context
             addToast('Başarıyla giriş yaptınız!', 'success');
             navigate('/dashboard');
